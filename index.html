@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="QA Kingdom - Play, learn and master software testing.">
+  <title>QA Kingdom | The Testing Championship</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#">👑 QA Kingdom</a>
+  <div class="profile"><span id="playerName">QA Champion</span> · <span id="xp">0</span> XP</div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <p class="eyebrow">THE ULTIMATE TESTING ARENA</p>
+    <h1>Think like a tester.<br><span>Play like a champion.</span></h1>
+    <p>Challenge your QA skills. Find bugs. Master AI testing.</p>
+    <div class="player-form">
+      <input id="nameInput" maxlength="24" placeholder="Enter your player name">
+      <button id="saveName">Join Kingdom</button>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div><strong id="statXp">0</strong><span>Total XP</span></div>
+    <div><strong id="statGames">0</strong><span>Games played</span></div>
+    <div><strong id="statBadges">0</strong><span>Badges earned</span></div>
+    <div><strong id="statStreak">0</strong><span>Daily streak</span></div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <div><p class="eyebrow">CHOOSE YOUR BATTLE</p><h2>Enter the arena</h2></div>
+    </div>
+    <div class="game-grid">
+      <article class="game-card kbc">
+        <div class="game-icon">🏆</div><span class="tag">15 QUESTIONS</span>
+        <h3>KBC Championship</h3>
+        <p>Take on the ultimate QA knowledge challenge.</p>
+        <button data-mode="kbc">Play Championship →</button>
+      </article>
+      <article class="game-card daily">
+        <div class="game-icon">⚡</div><span class="tag">DAILY CHALLENGE</span>
+        <h3>Daily QA Challenge</h3>
+        <p>Five questions. One fresh challenge every day.</p>
+        <button data-mode="daily">Start Daily Challenge →</button>
+      </article>
+      <article class="game-card bug">
+        <div class="game-icon">🐞</div><span class="tag">BUG DETECTIVE</span>
+        <h3>Bug Hunter</h3>
+        <p>Spot defects and sharpen your testing instincts.</p>
+        <button data-mode="bug">Hunt Bugs →</button>
+      </article>
+      <article class="game-card genai">
+        <div class="game-icon">🤖</div><span class="tag">AI TESTING</span>
+        <h3>GenAI Testing Arena</h3>
+        <p>Explore prompts, AI agents and LLM testing.</p>
+        <button data-mode="genai">Enter AI Arena →</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="gamePanel" class="game-panel hidden">
+    <div class="game-top">
+      <div><p class="eyebrow" id="modeLabel">CHAMPIONSHIP</p><h2 id="questionCount">Question 1 / 15</h2></div>
+      <div class="timer" id="timer">20</div>
+    </div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <h3 id="question">Question appears here</h3>
+    <div id="answers" class="answers"></div>
+    <p id="feedback" aria-live="polite"></p>
+    <div class="lifelines" id="lifelines">
+      <button id="fifty">50:50</button><button id="skip">Skip question</button>
+    </div>
+    <button id="next" class="primary hidden">Next question →</button>
+    <button id="quit" class="secondary">Exit game</button>
+  </section>
+
+  <section id="resultPanel" class="result-panel hidden">
+    <div class="game-icon">🎉</div>
+    <p class="eyebrow">CHALLENGE COMPLETE</p>
+    <h2 id="resultTitle">Well played!</h2>
+    <p id="resultText"></p>
+    <div class="score" id="resultScore">0 XP</div>
+    <button id="shareScore" class="primary">Share scorecard on LinkedIn</button>
+    <button id="playAgain" class="secondary">Play another challenge</button>
+  </section>
+
+  <section class="section lower-grid">
+    <div class="panel">
+      <p class="eyebrow">YOUR PROGRESS</p><h2>Achievement badges</h2>
+      <div id="badges" class="badges"></div>
+    </div>
+    <div class="panel">
+      <p class="eyebrow">TOP PLAYERS</p><h2>Leaderboard</h2>
+      <ol id="leaderboard"></ol>
+      <p class="hint">Local demo scores are stored in this browser. Connect Supabase for a shared leaderboard.</p>
+    </div>
+  </section>
+</main>
+
+<footer>QA Kingdom · Learn. Test. Conquer. <span>Built for the QA community.</span></footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
